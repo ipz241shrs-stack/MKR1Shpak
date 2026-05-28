@@ -1,42 +1,34 @@
 <?php
 require_once 'LightElementNode.php';
 require_once 'LightTextNode.php';
-require_once 'Command.php';
+require_once 'NodeState.php';
 
 echo "<div style='max-width: 800px; margin: 20px auto; font-family: sans-serif; padding: 20px; background: #fafafa; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);'>";
-echo "<h2 style='color: #2c3e50; border-bottom: 2px solid #e74c3c; padding-bottom: 10px;'>🧱 Демонстрація роботи патерну Команда (Command + Undo)</h2>";
+echo "<h2 style='color: #2c3e50; border-bottom: 2px solid #f39c12; padding-bottom: 10px;'>⚙️ Демонстрація роботи патерну Стан (State)</h2>";
 
-$container = new LightElementNode('div', 'block', 'paired', ['news-card']);
-$history = new CommandHistory();
+$button = new LightElementNode('button', 'inline', 'paired', ['btn-submit']);
+$button->addChild(new LightTextNode("Натисни мене"));
 
-echo "<h3>1. Початковий стан (порожній контейнер):</h3>";
-echo "<pre style='background: #2d3748; color: #a0aec0; padding: 10px; border-radius: 6px; white-space: pre-wrap;'>" . htmlspecialchars($container->renderOuter()) . "</pre>";
+echo "<h3>1. Елемент у стані VisibleState (За замовчуванням):</h3>";
+echo "<pre style='background: #2d3748; color: #a0aec0; padding: 10px; border-radius: 6px; white-space: pre-wrap;'>" . htmlspecialchars($button->renderOuter()) . "</pre>";
+echo "Візуально: " . $button->renderOuter() . "<br><br>";
 
-$header = new LightElementNode('h3', 'block', 'paired', ['news-title']);
-$header->addChild(new LightTextNode("Динамічний заголовок"));
+echo "<hr style='border: 0; border-top: 1px solid #ddd;'>";
 
-$paragraph = new LightElementNode('p', 'block', 'paired', ['news-text']);
-$paragraph->addChild(new LightTextNode("Цей текст додано через об'єкт Команди."));
+$button->setState(new ReadOnlyState());
 
-// Виконуємо команди
-$cmd1 = new AppendChildCommand($container, $header);
-$cmd2 = new AppendChildCommand($container, $paragraph);
+echo "<h3>2. Той самий елемент після переключення в ReadOnlyState:</h3>";
+echo "<p style='color: #7f8c8d; font-size: 0.9em;'>Зверніть увагу на автоматичне додавання інлайн-стилів прозорості через об'єкт стану.</p>";
+echo "<pre style='background: #2d3748; color: #a0aec0; padding: 10px; border-radius: 6px; white-space: pre-wrap;'>" . htmlspecialchars($button->renderOuter()) . "</pre>";
+echo "Візуально (напівпрозора кнопка): " . $button->renderOuter() . "<br><br>";
 
-$history->executeCommand($cmd1);
-$history->executeCommand($cmd2);
+echo "<hr style='border: 0; border-top: 1px solid #ddd;'>";
 
-echo "<h3>2. Стан після виконання двох команд (AppendChild):</h3>";
-echo "<pre style='background: #2d3748; color: #a0aec0; padding: 10px; border-radius: 6px; white-space: pre-wrap;'>" . htmlspecialchars($container->renderOuter()) . "</pre>";
+$button->setState(new HiddenState());
 
-$history->undo();
-
-echo "<h3>3. Стан після застосування першого UNDO (відкат останньої команди):</h3>";
-echo "<p style='color: #e74c3c; font-size: 0.9em;'>Параграф успішно видалився з дерева, залишився тільки заголовок.</p>";
-echo "<pre style='background: #2d3748; color: #a0aec0; padding: 10px; border-radius: 6px; white-space: pre-wrap;'>" . htmlspecialchars($container->renderOuter()) . "</pre>";
-
-$history->undo();
-
-echo "<h3>4. Стан після другого UNDO (повний відкат до нуля):</h3>";
-echo "<pre style='background: #2d3748; color: #a0aec0; padding: 10px; border-radius: 6px; white-space: pre-wrap;'>" . htmlspecialchars($container->renderOuter()) . "</pre>";
+echo "<h3>3. Тот самий елемент у стані HiddenState:</h3>";
+echo "<p style='color: #e67e22; font-size: 0.9em;'>Стиль відображення автоматично змінився на display: none.</p>";
+echo "<pre style='background: #2d3748; color: #a0aec0; padding: 10px; border-radius: 6px; white-space: pre-wrap;'>" . htmlspecialchars($button->renderOuter()) . "</pre>";
+echo "Візуально (тут нічого немає, бо елемент сховано): " . $button->renderOuter();
 
 echo "</div>";

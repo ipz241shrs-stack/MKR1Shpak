@@ -18,7 +18,6 @@ class LightElementNode extends LightNode {
     }
 
     protected function onBeforeRender(): void {
-        // Наприклад, автоматично додаємо технічний клас перед рендерингом
         if (!in_array('lhtml-element', $this->cssClasses)) {
             $this->cssClasses[] = 'lhtml-element';
         }

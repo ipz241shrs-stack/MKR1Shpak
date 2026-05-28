@@ -1,8 +1,16 @@
 <?php
+require_once 'NodeState.php';
 
 abstract class LightNode {
+    protected NodeState $state;
+
     public function __construct() {
+        $this->state = new VisibleState();
         $this->onCreated();
+    }
+
+    public function setState(NodeState $state): void {
+        $this->state = $state;
     }
 
     protected function onCreated(): void {}
@@ -18,6 +26,7 @@ abstract class LightNode {
         $html = $this->doRenderOuter();
 
         $this->onAfterRender($html);
-        return $html;
+
+        return $this->state->renderModifier($html);
     }
 }

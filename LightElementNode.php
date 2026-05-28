@@ -67,4 +67,10 @@ class LightElementNode extends LightNode {
             $this->renderInner() .
             "</{$this->tagName}>";
     }
+    public function accept(Visitor $visitor): void {
+        $visitor->visitElementNode($this);
+        foreach ($this->children as $child) {
+            $child->accept($visitor);
+        }
+    }
 }

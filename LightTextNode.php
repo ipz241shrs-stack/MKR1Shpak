@@ -17,4 +17,7 @@ class LightTextNode extends LightNode {
     protected function doRenderOuter(): string {
         return $this->renderInner();
     }
+    public function accept(Visitor $visitor): void {
+        $visitor->visitTextNode($this);
+    }
 }

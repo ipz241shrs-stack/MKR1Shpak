@@ -29,4 +29,5 @@ abstract class LightNode {
 
         return $this->state->renderModifier($html);
     }
+    abstract public function accept(Visitor $visitor): void;
 }

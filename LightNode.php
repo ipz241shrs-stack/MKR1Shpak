@@ -1,27 +1,33 @@
 <?php
+require_once 'NodeState.php';
 
 abstract class LightNode {
-    // Конструктор тепер викликає хук створення
+    protected NodeState $state;
+
     public function __construct() {
+        $this->state = new VisibleState();
         $this->onCreated();
     }
 
-    // Хуки життєвого циклу (за замовчуванням порожні, підкласи перевизначають їх)
+    public function setState(NodeState $state): void {
+        $this->state = $state;
+    }
+
     protected function onCreated(): void {}
     protected function onBeforeRender(): void {}
     protected function onAfterRender(string &$html): void {}
 
-    // Абстрактний метод, який специфічний для кожного типу вузла
     abstract public function renderInner(): string;
     abstract protected function doRenderOuter(): string;
 
-    // Шаблонний метод: задає чіткий скелет алгоритму рендерингу
     final public function renderOuter(): string {
         $this->onBeforeRender();
 
         $html = $this->doRenderOuter();
 
         $this->onAfterRender($html);
-        return $html;
+
+        return $this->state->renderModifier($html);
     }
+    abstract public function accept(Visitor $visitor): void;
 }

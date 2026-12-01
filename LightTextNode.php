@@ -7,7 +7,6 @@ class LightTextNode extends LightNode {
     }
 
     protected function onBeforeRender(): void {
-        // Хук перед рендерингом тексту (наприклад, валідація або тріммінг)
         $this->text = trim($this->text);
     }
 
@@ -17,5 +16,8 @@ class LightTextNode extends LightNode {
 
     protected function doRenderOuter(): string {
         return $this->renderInner();
+    }
+    public function accept(Visitor $visitor): void {
+        $visitor->visitTextNode($this);
     }
 }

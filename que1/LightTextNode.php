@@ -7,7 +7,6 @@ class LightTextNode extends LightNode {
     }
 
     protected function onBeforeRender(): void {
-        // Хук перед рендерингом тексту (наприклад, валідація або тріммінг)
         $this->text = trim($this->text);
     }
 

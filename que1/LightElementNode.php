@@ -5,7 +5,6 @@ class LightElementNode extends LightNode {
     /** @var LightNode[] */
     private array $children = [];
 
-    // Зберігаємо старий конструктор, але обов'явково викликаємо parent::__construct()
     public function __construct(
         private string $tagName,
         private string $displayType,
@@ -15,20 +14,16 @@ class LightElementNode extends LightNode {
         parent::__construct();
     }
 
-    // Реалізуємо хуки життєвого циклу
     protected function onCreated(): void {
-        // Можна логувати або ініціалізувати додаткові параметри
     }
 
     protected function onBeforeRender(): void {
-        // Наприклад, автоматично додаємо технічний клас перед рендерингом
         if (!in_array('lhtml-element', $this->cssClasses)) {
             $this->cssClasses[] = 'lhtml-element';
         }
     }
 
     protected function onAfterRender(string &$html): void {
-        // Можна модифікувати вже згенерований HTML (наприклад, додати коментар)
         $html = "\n" . $html . "\n";
     }
 
@@ -40,7 +35,6 @@ class LightElementNode extends LightNode {
         return count($this->children);
     }
 
-    // Доступ до дітей (знадобиться для майбутніх патернів)
     public function getChildren(): array {
         return $this->children;
     }
@@ -53,7 +47,6 @@ class LightElementNode extends LightNode {
         return $html;
     }
 
-    // Метод, який викликається всередині шаблонного методу
     protected function doRenderOuter(): string {
         $classString = !empty($this->cssClasses) ? ' class="' . implode(' ', $this->cssClasses) . '"' : '';
         $styleString = ' style="display: ' . ($this->displayType === 'block' ? 'block' : 'inline') . ';"';
